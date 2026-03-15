@@ -1,0 +1,89 @@
+<section class="profile">
+
+  <header class="head">
+    <div class="head__left">
+      <div class="avatar">👤</div>
+      <div>
+        <h1>{{ user.nombre || 'Mi perfil' }}</h1>
+        <p class="sub">{{ user.email }}</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mis datos -->
+  <section class="card">
+    <h2>Mis datos</h2>
+    <div class="grid">
+      <label class="field">
+        <span>Nombre</span>
+        <input type="text" [value]="user.nombre" disabled>
+      </label>
+
+      <label class="field">
+        <span>Email</span>
+        <input type="email" [value]="user.email" disabled>
+      </label>
+
+      <label class="field">
+        <span>Teléfono</span>
+        <input type="text" [(ngModel)]="perfil.telefono" name="telefono" placeholder="Teléfono de contacto">
+      </label>
+
+      <label class="field">
+        <span>Foto (URL)</span>
+        <input type="text" [(ngModel)]="perfil.foto" name="foto" placeholder="URL de tu foto">
+      </label>
+
+      <label class="field" style="grid-column: 1 / -1;">
+        <span>Biografía</span>
+        <textarea [(ngModel)]="perfil.biografia" name="biografia" rows="3" placeholder="Cuéntanos sobre ti"></textarea>
+      </label>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn--primary" type="button" (click)="guardar()">Guardar</button>
+      <button class="btn btn--ghost" type="button" (click)="cerrarSesion()">Cerrar sesión</button>
+    </div>
+
+    <p *ngIf="guardadoOk" class="success">✅ Datos guardados correctamente.</p>
+  </section>
+
+  <!-- Favoritos -->
+  <section class="card">
+    <h2>Mis favoritos</h2>
+
+    <div class="fav-grid" *ngIf="favoritos.length; else noFav">
+      <article class="fav" *ngFor="let f of favoritos">
+        <img class="fav__img" [src]="f.fotoMascota || 'https://placehold.co/200x200'" alt="Foto de {{f.nombreMascota}}">
+        <div class="fav__body">
+          <h3>{{ f.nombreMascota }}</h3>
+          <a class="btn btn--ghost" [routerLink]="['/mascotas', f.idMascota]">Ver</a>
+          <button class="btn btn--ghost" type="button" (click)="quitarFavorito(f.idMascota)">Quitar</button>
+        </div>
+      </article>
+    </div>
+
+    <ng-template #noFav>
+      <p class="empty">Aún no tienes favoritos.</p>
+    </ng-template>
+  </section>
+
+  <!-- Solicitudes -->
+  <section class="card">
+    <h2>Mis solicitudes</h2>
+
+    <div class="req" *ngFor="let s of solicitudes">
+      <div>
+        <strong>{{ s.nombreMascota }}</strong>
+        <div class="small">Fecha: {{ s.fechaMatch | date:'dd/MM/yyyy' }}</div>
+      </div>
+
+      <span class="badge" [ngClass]="{ 'pendiente': !s.leido, 'aceptada': s.leido }">
+        {{ s.leido ? 'Visto' : 'Pendiente' }}
+      </span>
+    </div>
+
+    <p class="empty" *ngIf="!solicitudes.length">Aún no has enviado solicitudes.</p>
+  </section>
+
+</section>

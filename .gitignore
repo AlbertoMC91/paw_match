@@ -1,0 +1,26 @@
+# Claude Code & CodeMie
+.claude/
+.codemie/
+codemie.json
+
+# Angular
+front_end/node_modules/
+front_end/dist/
+front_end/.angular/
+
+# Spring Boot
+back_end/target/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+*.env
+application-local.properties

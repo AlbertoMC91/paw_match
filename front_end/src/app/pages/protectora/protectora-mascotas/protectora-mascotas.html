@@ -1,0 +1,27 @@
+<header class="head">
+  <div>
+    <h1>Mascotas</h1>
+    <p>Gestiona tus publicaciones.</p>
+  </div>
+
+  <a class="btn btn--primary" routerLink="/protectora/mascotas/nueva">+ Añadir mascota</a>
+</header>
+
+<section class="grid">
+  <article class="card" *ngFor="let m of mascotas">
+    <img class="card__img" [src]="m.foto || 'https://placehold.co/400x300'" alt="Foto de {{m.nombre}}">
+    <div class="card__body">
+      <div class="top">
+        <h3>{{ m.nombre }}</h3>
+        <span class="badge">{{ m.especie }}</span>
+      </div>
+      <p class="meta">{{ m.tamano }} · <span *ngIf="m.edad !== undefined">{{ m.edad }} años</span></p>
+      <div class="actions">
+        <a class="btn btn--ghost" [routerLink]="['/protectora/mascotas', m.idMascota, 'editar']">Editar</a>
+        <button class="btn btn--ghost" type="button" (click)="eliminar(m.idMascota)">Eliminar</button>
+      </div>
+    </div>
+  </article>
+
+  <p *ngIf="!mascotas.length" class="empty">No tienes mascotas publicadas aún.</p>
+</section>

@@ -1,0 +1,193 @@
+<!-- ═══════════════════════════════════════════════════
+     VISTA PÚBLICA — sin sesión
+     ═══════════════════════════════════════════════════ -->
+@if (!isLoggedIn()) {
+
+  <section class="hero">
+    <div class="hero__left">
+      <span class="pill">Adopción fácil · Protectora + Adoptante</span>
+      <h1>Encuentra a tu compañero ideal 🐾</h1>
+      <p>PawMatch conecta adoptantes y protectoras para que encontrar una mascota sea rápido, claro y bonito.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" routerLink="/mascotas">Quiero adoptar</a>
+        <a class="btn btn--ghost" routerLink="/registro">Crear cuenta</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><div class="stat__num">+100</div><div class="stat__txt">Mascotas publicadas</div></div>
+        <div class="stat"><div class="stat__num">2</div><div class="stat__txt">Tipos de usuario</div></div>
+        <div class="stat"><div class="stat__num">❤️</div><div class="stat__txt">Favoritos y matches</div></div>
+      </div>
+    </div>
+    <div class="hero__right">
+      <img class="hero__image"
+        src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1200&q=80"
+        alt="Mascota en adopción">
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="featured__head">
+      <div><h2>Mascotas destacadas</h2><p>Mascotas disponibles para adopción.</p></div>
+      <a class="btn btn--ghost" routerLink="/mascotas">Ver todas</a>
+    </div>
+    <div class="featured__grid">
+      <article class="pet" *ngFor="let m of destacadas">
+        <img class="pet__img" [src]="m.foto || 'https://placehold.co/800x600'" alt="Foto de {{ m.nombre }}">
+        <div class="pet__body">
+          <div class="pet__top"><h3>{{ m.nombre }}</h3><span class="badge">{{ m.tamano }}</span></div>
+          <p class="meta">{{ m.especie }}<span *ngIf="m.edad !== undefined"> · {{ m.edad }} años</span></p>
+          <a class="btn btn--primary btn--small" [routerLink]="['/mascotas', m.idMascota]">Ver más</a>
+        </div>
+      </article>
+      <p *ngIf="!destacadas.length" class="empty">Cargando mascotas...</p>
+    </div>
+  </section>
+
+  <section class="features">
+    <h2>¿Cómo funciona?</h2>
+    <div class="grid">
+      <div class="feature"><div class="feature__icon">🔎</div><h3>Explora</h3><p>Mira mascotas y filtra por lo que buscas.</p></div>
+      <div class="feature"><div class="feature__icon">❤️</div><h3>Guarda</h3><p>Marca favoritos y sigue tus candidatas.</p></div>
+      <div class="feature"><div class="feature__icon">💬</div><h3>Contacta</h3><p>Habla con la protectora para avanzar en la adopción.</p></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>¿Listo para empezar?</h2>
+    <p>Explora mascotas disponibles o crea tu cuenta en menos de 1 minuto.</p>
+    <div class="cta__actions">
+      <a class="btn btn--primary" routerLink="/mascotas">Ver mascotas</a>
+      <a class="btn btn--ghost" routerLink="/registro">Registrarme</a>
+    </div>
+  </section>
+
+}
+
+<!-- ═══════════════════════════════════════════════════
+     VISTA ADOPTANTE (USER)
+     ═══════════════════════════════════════════════════ -->
+@if (isUser()) {
+
+  <section class="hero">
+    <div class="hero__left">
+      <span class="pill">Bienvenido de nuevo 🐾</span>
+      <h1>¿Buscamos a tu próximo compañero?</h1>
+      <p>Explora las mascotas disponibles, guarda tus favoritas y contacta con la protectora cuando estés listo.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" routerLink="/mascotas">Ver mascotas</a>
+        <a class="btn btn--primary" routerLink="/matches">Mis matches</a>
+      </div>
+    </div>
+    <div class="hero__right">
+      <img class="hero__image"
+        src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1200&q=80"
+        alt="Mascota en adopción">
+    </div>
+  </section>
+
+  <section class="featured">
+    <div class="featured__head">
+      <div><h2>Mascotas disponibles</h2><p>Encuentra la que más te guste.</p></div>
+      <a class="btn btn--ghost" routerLink="/mascotas">Ver todas</a>
+    </div>
+    <div class="featured__grid">
+      <article class="pet" *ngFor="let m of destacadas">
+        <img class="pet__img" [src]="m.foto || 'https://placehold.co/800x600'" alt="Foto de {{ m.nombre }}">
+        <div class="pet__body">
+          <div class="pet__top"><h3>{{ m.nombre }}</h3><span class="badge">{{ m.tamano }}</span></div>
+          <p class="meta">{{ m.especie }}<span *ngIf="m.edad !== undefined"> · {{ m.edad }} años</span></p>
+          <a class="btn btn--primary btn--small" [routerLink]="['/mascotas', m.idMascota]">Ver más</a>
+        </div>
+      </article>
+      <p *ngIf="!destacadas.length" class="empty">Cargando mascotas...</p>
+    </div>
+  </section>
+
+  <section class="quickactions">
+    <h2>Tu actividad</h2>
+    <div class="quickactions__grid">
+      <a class="qa-card" routerLink="/matches">
+        <div class="qa-card__icon"><span class="material-symbols-outlined">handshake</span></div>
+        <h3>Mis matches</h3>
+        <p>Mascotas con las que has hecho match.</p>
+      </a>
+      <a class="qa-card" routerLink="/me-gusta">
+        <div class="qa-card__icon"><span class="material-symbols-outlined">favorite</span></div>
+        <h3>Mis favoritos</h3>
+        <p>Mascotas que has guardado como favoritas.</p>
+      </a>
+      <a class="qa-card" routerLink="/chats">
+        <div class="qa-card__icon"><span class="material-symbols-outlined">chat_bubble</span></div>
+        <h3>Mensajes</h3>
+        <p>Conversaciones con las protectoras.</p>
+      </a>
+    </div>
+  </section>
+
+}
+
+<!-- ═══════════════════════════════════════════════════
+     VISTA PROTECTORA
+     ═══════════════════════════════════════════════════ -->
+@if (isProtectora()) {
+
+  <section class="protectora-welcome">
+    <span class="pill">Panel de gestión</span>
+    <h1>Bienvenida a tu protectora</h1>
+    <p>Gestiona tus mascotas, revisa los matches recibidos y responde a los adoptantes interesados.</p>
+  </section>
+
+  <section class="dashboard">
+    <h2>Acceso rápido</h2>
+    <div class="dashboard__grid">
+
+      <a class="dash-card" routerLink="/protectora/mascotas">
+        <div class="dash-card__icon"><span class="material-symbols-outlined">pets</span></div>
+        <div class="dash-card__body">
+          <h3>Mis mascotas</h3>
+          <p>Añade, edita o elimina las mascotas publicadas.</p>
+        </div>
+        <span class="dash-card__arrow"><span class="material-symbols-outlined">chevron_right</span></span>
+      </a>
+
+      <a class="dash-card" routerLink="/protectora/solicitudes">
+        <div class="dash-card__icon"><span class="material-symbols-outlined">handshake</span></div>
+        <div class="dash-card__body">
+          <h3>Matches recibidos</h3>
+          <p>Usuarios que han solicitado adoptar.</p>
+        </div>
+        <span class="dash-card__arrow"><span class="material-symbols-outlined">chevron_right</span></span>
+      </a>
+
+      <a class="dash-card" routerLink="/protectora/mensajes">
+        <div class="dash-card__icon"><span class="material-symbols-outlined">chat_bubble</span></div>
+        <div class="dash-card__body">
+          <h3>Mensajes</h3>
+          <p>Conversaciones activas con adoptantes.</p>
+        </div>
+        <span class="dash-card__arrow"><span class="material-symbols-outlined">chevron_right</span></span>
+      </a>
+
+      <a class="dash-card" routerLink="/protectora/perfil">
+        <div class="dash-card__icon"><span class="material-symbols-outlined">manage_accounts</span></div>
+        <div class="dash-card__body">
+          <h3>Mi perfil</h3>
+          <p>Actualiza la información de tu protectora.</p>
+        </div>
+        <span class="dash-card__arrow"><span class="material-symbols-outlined">chevron_right</span></span>
+      </a>
+
+    </div>
+  </section>
+
+}
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span>© PawMatch</span>
+    <span class="dot">•</span>
+    <a routerLink="/contacto">Contacto</a>
+    <span class="dot">•</span>
+    <a routerLink="/sobre-nosotros">Sobre nosotros</a>
+  </div>
+</footer>

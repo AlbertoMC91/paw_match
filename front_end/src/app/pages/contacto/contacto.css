@@ -1,0 +1,140 @@
+*{ box-sizing: border-box; }
+
+
+.page{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 0 8px;
+}
+
+h1{
+  margin: 0 0 14px;
+  font-size: 38px;
+  color: var(--blue);
+}
+
+.contact{
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 20px;
+  align-items: start;
+  background: rgba(254,206,168,.18);
+  border: 1px solid rgba(42,54,59,.10);
+  border-radius: 18px;
+  padding: 18px;
+}
+
+
+.card{
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(42,54,59,.10);
+  border-radius: 18px;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.card .btn--primary{
+  width: 100%;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.10);
+}
+
+.field span{
+  display: block;
+  font-weight: 900;
+  color: var(--blue);
+  margin: 0 0 6px;
+}
+
+.field input,
+.field textarea{
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(42,54,59,.10);
+  background: rgba(255,255,255,.92);
+  outline: none;
+  resize: none;
+}
+
+.field input:focus,
+.field textarea:focus{
+  border-color: rgba(153,184,152,.9);
+  box-shadow: 0 0 0 3px rgba(153,184,152,.22);
+}
+
+.side{
+  display: grid;
+  gap: 14px;
+  justify-items: stretch;
+  align-content: start;
+  padding-top: 6px; 
+}
+
+.side__actions .btn--ghost{
+  padding: 10px 18px;
+  border-radius: 14px;
+}
+
+
+.map-icon{
+  width: 100%;
+  height: 220px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(42,54,59,.10);
+  font-size: 64px;
+  color: var(--blue);
+}
+
+
+.data{
+  width: 100%;
+  background: rgba(255,255,255,.92); 
+  border: 1px solid rgba(42,54,59,.10);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.data p{
+  margin: 6px 0;
+  line-height: 1.4;
+}
+
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-weight: 900;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn--primary{
+  background: var(--green);
+  color: #fff;
+}
+
+.btn--ghost{
+  background: transparent;
+  color: var(--blue);
+  border-color: rgba(42,54,59,.25);
+}
+
+@media (max-width: 900px){
+  .contact{ grid-template-columns: 1fr; }
+  .map-icon{ width: 100%; height: 200px; }
+  h1{ font-size: 32px; }
+}
+
+.side__actions{
+  display: flex;
+  justify-content: flex-end;
+}
+

@@ -1,0 +1,92 @@
+<header class="head">
+  <div>
+    <h1>Editar mascota</h1>
+    <p>Edita los datos de la publicación.</p>
+  </div>
+
+  <a class="btn btn--ghost" routerLink="/protectora/mascotas">← Volver</a>
+</header>
+
+<form class="form" (ngSubmit)="guardar()">
+  <div class="grid">
+    <label class="field">
+      <span>Nombre *</span>
+      <input type="text" [(ngModel)]="mascota.nombre" name="nombre" required>
+    </label>
+
+    <label class="field">
+      <span>Especie *</span>
+      <select [(ngModel)]="mascota.especie" name="especie">
+        <option value="Perro">Perro</option>
+        <option value="Gato">Gato</option>
+        <option value="Otro">Otro</option>
+      </select>
+    </label>
+
+    <label class="field">
+      <span>Edad (años)</span>
+      <input type="number" [(ngModel)]="mascota.edad" name="edad" min="0">
+    </label>
+
+    <label class="field">
+      <span>Tamaño *</span>
+      <select [(ngModel)]="mascota.tamano" name="tamano">
+        <option value="PEQUENO">Pequeño</option>
+        <option value="MEDIANO">Mediano</option>
+        <option value="GRANDE">Grande</option>
+      </select>
+    </label>
+  </div>
+
+  <label class="field">
+    <span>Descripción</span>
+    <textarea [(ngModel)]="mascota.descripcion" name="descripcion" rows="4"></textarea>
+  </label>
+
+  <label class="field">
+    <span>Foto (URL)</span>
+    <input type="text" [(ngModel)]="mascota.foto" name="foto" placeholder="https://...">
+  </label>
+
+  <h3 style="margin-top:1.5rem;">Perfil extendido</h3>
+
+  <label class="field">
+    <span>Historia</span>
+    <textarea [(ngModel)]="perfilMascota.historia" name="historia" rows="3"></textarea>
+  </label>
+
+  <label class="field">
+    <span>Requisitos de adopción</span>
+    <textarea [(ngModel)]="perfilMascota.requisitosAdopcion" name="requisitos" rows="2"></textarea>
+  </label>
+
+  <div class="grid" style="gap:0.5rem;">
+    <label class="field field--check">
+      <input type="checkbox" [(ngModel)]="perfilMascota.vacunado" name="vacunado">
+      <span>Vacunado</span>
+    </label>
+    <label class="field field--check">
+      <input type="checkbox" [(ngModel)]="perfilMascota.esterilizado" name="esterilizado">
+      <span>Esterilizado</span>
+    </label>
+    <label class="field field--check">
+      <input type="checkbox" [(ngModel)]="perfilMascota.sociableConPerros" name="sociableConPerros">
+      <span>Sociable con perros</span>
+    </label>
+    <label class="field field--check">
+      <input type="checkbox" [(ngModel)]="perfilMascota.sociableConGatos" name="sociableConGatos">
+      <span>Sociable con gatos</span>
+    </label>
+    <label class="field field--check">
+      <input type="checkbox" [(ngModel)]="perfilMascota.sociableConNinos" name="sociableConNinos">
+      <span>Sociable con niños</span>
+    </label>
+  </div>
+
+  <p *ngIf="error" class="error">{{ error }}</p>
+  <p *ngIf="guardadoOk" class="success">✅ Guardado correctamente.</p>
+
+  <div class="actions">
+    <button class="btn btn--primary" type="submit">Guardar cambios</button>
+  </div>
+</form>

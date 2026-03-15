@@ -1,0 +1,55 @@
+<a class="back" routerLink="/mascotas">← Volver al listado</a>
+
+<div *ngIf="loading">Cargando...</div>
+<div *ngIf="error">No se encontró la mascota.</div>
+
+<section class="layout" *ngIf="mascota && !loading">
+  <div class="photo">
+    <img class="photo__img" [src]="mascota.foto || 'https://placehold.co/800x600'" alt="Foto de {{ mascota.nombre }}">
+  </div>
+
+  <div class="info">
+    <div class="title">
+      <h1>{{ mascota.nombre }}</h1>
+      <span class="badge">{{ mascota.tamano }}</span>
+    </div>
+
+    <p class="meta">
+      {{ mascota.especie }}
+      <span *ngIf="mascota.edad !== undefined"> · {{ mascota.edad }} años</span>
+    </p>
+
+    <div class="box">
+      <h3>Descripción</h3>
+      <p>{{ mascota.descripcion || 'Sin descripción.' }}</p>
+    </div>
+
+    <div class="box" *ngIf="perfilMascota">
+      <h3>Más información</h3>
+      <p *ngIf="perfilMascota.historia">{{ perfilMascota.historia }}</p>
+      <p *ngIf="perfilMascota.requisitosAdopcion"><strong>Requisitos:</strong> {{ perfilMascota.requisitosAdopcion }}</p>
+      <p>
+        <span *ngIf="perfilMascota.vacunado != null">Vacunado: {{ perfilMascota.vacunado ? 'Sí' : 'No' }} · </span>
+        <span *ngIf="perfilMascota.esterilizado != null">Esterilizado: {{ perfilMascota.esterilizado ? 'Sí' : 'No' }}</span>
+      </p>
+    </div>
+
+    <div class="box">
+      <h3>Protectora</h3>
+      <p>{{ mascota.nombreProtectora }}</p>
+    </div>
+
+    <div class="actions" *ngIf="auth.getRole() === 'USER'">
+      <button class="btn btn--primary" type="button" (click)="toggleLike()">
+        {{ liked ? '💔 Quitar favorito' : '❤️ Me gusta' }}
+      </button>
+      <button class="btn btn--ghost" type="button" (click)="solicitarAdopcion()" [disabled]="matched">
+        {{ matched ? 'Ya solicitado' : 'Solicitar adopción' }}
+      </button>
+    </div>
+
+    <div class="actions" *ngIf="!auth.isLoggedIn()">
+      <a class="btn btn--ghost" routerLink="/login">Inicia sesión para adoptar</a>
+    </div>
+  </div>
+</section>

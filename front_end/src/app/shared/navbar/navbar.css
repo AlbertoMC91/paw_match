@@ -1,0 +1,105 @@
+.nav{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #1E282C;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.nav__inner{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.nav__brand{
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 800;
+}
+
+.nav__logo-img{ height: 44px; width: auto; display: block; border-radius: 10px; }
+
+.nav__links{
+  display: flex;
+  gap: 14px;
+}
+
+.nav__links a{
+  text-decoration: none;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.nav__links a:hover{
+  background: rgba(255,255,255,.12);
+}
+
+.is-active{
+  background: rgba(153,184,152,.35);
+  border: 1px solid rgba(153,184,152,.75);
+}
+
+.nav__actions{
+  display: flex;
+  gap: 10px;
+}
+
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.btn--primary{
+  background: var(--green);
+  color: white;
+}
+
+.btn--primary:hover{
+  filter: brightness(0.95);
+}
+
+.btn--ghost{
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255,255,255,.20);
+}
+
+.btn--ghost:hover{
+  background: rgba(255,255,255,.12);
+}
+
+.nav__toggle { display:none; background:none; border:none; color:#fff;
+  cursor:pointer; padding:6px; border-radius:8px; align-items:center; justify-content:center; }
+.nav__toggle:hover { background:rgba(255,255,255,.12); }
+.nav__toggle .material-symbols-outlined { font-size:26px; }
+
+@media (max-width: 768px) {
+  .nav__toggle { display:flex; }
+  .nav__inner { flex-wrap:wrap; gap:0; padding:10px 16px; }
+  .nav__brand { flex:1; }
+  .nav__links, .nav__actions { display:none; width:100%; }
+  .nav--open .nav__links,
+  .nav--open .nav__actions { display:flex; flex-direction:column;
+    align-items:stretch; gap:4px; padding:4px 0; }
+  .nav__links a { padding:12px 4px; border-bottom:1px solid rgba(255,255,255,.06); }
+  .nav__links a:last-child { border-bottom:none; }
+  .nav__actions { padding-bottom:12px; }
+  .nav__actions .btn { width:100%; justify-content:center; padding:12px 14px; }
+}

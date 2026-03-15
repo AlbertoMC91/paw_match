@@ -1,0 +1,50 @@
+<section class="page-head">
+  <div>
+    <h1>Mascotas</h1>
+    <p>Explora mascotas disponibles.</p>
+  </div>
+
+  <div class="filters">
+    <select aria-label="Especie" [(ngModel)]="especie" name="especie">
+      <option value="">Especie (todas)</option>
+      <option value="Perro">Perro</option>
+      <option value="Gato">Gato</option>
+      <option value="Otro">Otro</option>
+    </select>
+
+    <select aria-label="Tamaño" [(ngModel)]="tamano" name="tamano">
+      <option value="">Tamaño (todos)</option>
+      <option value="PEQUENO">Pequeño</option>
+      <option value="MEDIANO">Mediano</option>
+      <option value="GRANDE">Grande</option>
+    </select>
+
+    <button class="btn btn--ghost" type="button" (click)="filtrar()">Filtrar</button>
+  </div>
+</section>
+
+<section class="grid">
+  <article class="card" *ngFor="let m of mascotas">
+    <img
+      class="card__img"
+      [src]="m.foto || 'https://placehold.co/800x600'"
+      alt="Foto de {{ m.nombre }}"
+    >
+
+    <div class="card__body">
+      <div class="card__top">
+        <h3>{{ m.nombre }}</h3>
+        <span class="badge">{{ m.tamano }}</span>
+      </div>
+
+      <p class="meta">
+        {{ m.especie }}
+        <span *ngIf="m.edad !== undefined"> · {{ m.edad }} años</span>
+      </p>
+
+      <a class="btn btn--primary btn--small" [routerLink]="['/mascotas', m.idMascota]">Ver más</a>
+    </div>
+  </article>
+
+  <p *ngIf="!mascotas.length" class="empty">No se encontraron mascotas.</p>
+</section>

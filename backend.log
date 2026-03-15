@@ -1,0 +1,751 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< apirest.pawmatch:pawmatch >----------------------
+[INFO] Building PawMatch 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:3.5.10:run (default-cli) > test-compile @ pawmatch >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ pawmatch ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ pawmatch ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ pawmatch ---
+[INFO] Copying 0 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ pawmatch ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:3.5.10:run (default-cli) < test-compile @ pawmatch <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:3.5.10:run (default-cli) @ pawmatch ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.10)
+
+2026-03-08T19:17:03.485+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] apirest.pawmatch.Application             : Starting Application using Java 21.0.9 with PID 40376 (C:\Users\Billy\Desktop\PAWMATCH\back_end\target\classes started by Billy in C:\Users\Billy\Desktop\PAWMATCH\back_end)
+2026-03-08T19:17:03.487+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] apirest.pawmatch.Application             : No active profile set, falling back to 1 default profile: "default"
+2026-03-08T19:17:03.540+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-03-08T19:17:03.540+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-03-08T19:17:04.144+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-03-08T19:17:04.207+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 53 ms. Found 11 JPA repository interfaces.
+2026-03-08T19:17:04.974+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-03-08T19:17:04.987+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-03-08T19:17:04.987+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.50]
+2026-03-08T19:17:05.030+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-03-08T19:17:05.031+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1490 ms
+2026-03-08T19:17:05.191+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-03-08T19:17:05.255+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.41.Final
+2026-03-08T19:17:05.292+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-03-08T19:17:05.545+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-03-08T19:17:05.574+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-03-08T19:17:05.762+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@5adc352a
+2026-03-08T19:17:05.763+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-03-08T19:17:05.875+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 9.5
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-03-08T19:17:06.870+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    alter table mensajes 
+       modify column emisor enum ('PROTECTORA','USER') not null
+2026-03-08T19:17:07.157+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-03-08T19:17:07.559+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-03-08T19:17:08.993+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2026-03-08T19:17:09.030+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-03-08T19:17:09.038+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [  restartedMain] apirest.pawmatch.Application             : Started Application in 5.959 seconds (process running for 6.386)
+2026-03-08T19:17:34.203+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-03-08T19:17:34.203+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-03-08T19:17:34.205+01:00  INFO 40376 --- [00_Proyecto_Paw_Match] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+Hibernate: 
+    select
+        m1_0.id_mascota,
+        m1_0.descripcion,
+        m1_0.edad,
+        m1_0.especie,
+        m1_0.foto,
+        m1_0.latitud,
+        m1_0.longitud,
+        m1_0.nombre,
+        m1_0.id_protectora,
+        m1_0.tamano 
+    from
+        mascotas m1_0
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        m1_0.id_mascota,
+        m1_0.descripcion,
+        m1_0.edad,
+        m1_0.especie,
+        m1_0.foto,
+        m1_0.latitud,
+        m1_0.longitud,
+        m1_0.nombre,
+        m1_0.id_protectora,
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre,
+        m1_0.tamano 
+    from
+        mascotas m1_0 
+    join
+        protectoras p1_0 
+            on p1_0.id_protectora=m1_0.id_protectora 
+    where
+        m1_0.id_mascota=?
+Hibernate: 
+    select
+        pm1_0.id_perfil,
+        pm1_0.esterilizado,
+        pm1_0.historia,
+        pm1_0.id_mascota,
+        pm1_0.requisitos_adopcion,
+        pm1_0.sociable_con_gatos,
+        pm1_0.sociable_con_ninos,
+        pm1_0.sociable_con_perros,
+        pm1_0.vacunado 
+    from
+        perfiles_mascotas pm1_0 
+    left join
+        mascotas m1_0 
+            on m1_0.id_mascota=pm1_0.id_mascota 
+    where
+        m1_0.id_mascota=?
+2026-03-08T19:17:42.727+01:00  WARN 40376 --- [00_Proyecto_Paw_Match] [nio-8080-exec-2] .w.s.m.a.ResponseStatusExceptionResolver : Resolved [org.springframework.web.server.ResponseStatusException: 404 NOT_FOUND "Perfil de mascota no encontrado"]
+Hibernate: 
+    select
+        m1_0.id_mascota,
+        m1_0.descripcion,
+        m1_0.edad,
+        m1_0.especie,
+        m1_0.foto,
+        m1_0.latitud,
+        m1_0.longitud,
+        m1_0.nombre,
+        m1_0.id_protectora,
+        m1_0.tamano 
+    from
+        mascotas m1_0
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        m1_0.id_mascota,
+        m1_0.descripcion,
+        m1_0.edad,
+        m1_0.especie,
+        m1_0.foto,
+        m1_0.latitud,
+        m1_0.longitud,
+        m1_0.nombre,
+        m1_0.id_protectora,
+        m1_0.tamano 
+    from
+        mascotas m1_0
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        m1_0.id_mascota,
+        m1_0.descripcion,
+        m1_0.edad,
+        m1_0.especie,
+        m1_0.foto,
+        m1_0.latitud,
+        m1_0.longitud,
+        m1_0.nombre,
+        m1_0.id_protectora,
+        m1_0.tamano 
+    from
+        mascotas m1_0
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        c1_0.id_cuenta,
+        c1_0.contrasena_hash,
+        c1_0.correo,
+        c1_0.id_protectora,
+        c1_0.rol,
+        c1_0.id_usuario 
+    from
+        cuentas c1_0 
+    where
+        c1_0.correo=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        count(m1_0.id_match) 
+    from
+        matches m1_0 
+    left join
+        mascotas m2_0 
+            on m2_0.id_mascota=m1_0.id_mascota 
+    left join
+        protectoras p1_0 
+            on p1_0.id_protectora=m2_0.id_protectora 
+    where
+        p1_0.id_protectora=? 
+        and not(m1_0.leido)
+Hibernate: 
+    select
+        m1_0.id_mascota,
+        m1_0.descripcion,
+        m1_0.edad,
+        m1_0.especie,
+        m1_0.foto,
+        m1_0.latitud,
+        m1_0.longitud,
+        m1_0.nombre,
+        m1_0.id_protectora,
+        m1_0.tamano 
+    from
+        mascotas m1_0 
+    left join
+        protectoras p1_0 
+            on p1_0.id_protectora=m1_0.id_protectora 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        m1_0.id_mascota,
+        m1_0.descripcion,
+        m1_0.edad,
+        m1_0.especie,
+        m1_0.foto,
+        m1_0.latitud,
+        m1_0.longitud,
+        m1_0.nombre,
+        m1_0.id_protectora,
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre,
+        m1_0.tamano 
+    from
+        mascotas m1_0 
+    join
+        protectoras p1_0 
+            on p1_0.id_protectora=m1_0.id_protectora 
+    where
+        m1_0.id_mascota=?
+Hibernate: 
+    select
+        m1_0.id_match,
+        m1_0.fecha_match,
+        m1_0.leido,
+        m1_0.id_mascota,
+        m1_0.id_usuario 
+    from
+        matches m1_0 
+    left join
+        mascotas m2_0 
+            on m2_0.id_mascota=m1_0.id_mascota 
+    where
+        m2_0.id_mascota=?
+Hibernate: 
+    select
+        m1_0.id_match,
+        m1_0.fecha_match,
+        m1_0.leido,
+        m1_0.id_mascota,
+        m1_0.id_usuario 
+    from
+        matches m1_0 
+    left join
+        mascotas m2_0 
+            on m2_0.id_mascota=m1_0.id_mascota 
+    where
+        m2_0.id_mascota=?
+Hibernate: 
+    select
+        mg1_0.id_megusta,
+        mg1_0.fecha,
+        mg1_0.id_mascota,
+        mg1_0.id_usuario 
+    from
+        me_gusta mg1_0 
+    left join
+        mascotas m1_0 
+            on m1_0.id_mascota=mg1_0.id_mascota 
+    where
+        m1_0.id_mascota=?
+Hibernate: 
+    select
+        pm1_0.id_perfil,
+        pm1_0.esterilizado,
+        pm1_0.historia,
+        pm1_0.id_mascota,
+        pm1_0.requisitos_adopcion,
+        pm1_0.sociable_con_gatos,
+        pm1_0.sociable_con_ninos,
+        pm1_0.sociable_con_perros,
+        pm1_0.vacunado 
+    from
+        perfiles_mascotas pm1_0 
+    left join
+        mascotas m1_0 
+            on m1_0.id_mascota=pm1_0.id_mascota 
+    where
+        m1_0.id_mascota=?
+Hibernate: 
+    delete 
+    from
+        mascotas 
+    where
+        id_mascota=?
+Hibernate: 
+    select
+        m1_0.id_mascota,
+        m1_0.descripcion,
+        m1_0.edad,
+        m1_0.especie,
+        m1_0.foto,
+        m1_0.latitud,
+        m1_0.longitud,
+        m1_0.nombre,
+        m1_0.id_protectora,
+        m1_0.tamano 
+    from
+        mascotas m1_0
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        count(m1_0.id_match) 
+    from
+        matches m1_0 
+    left join
+        mascotas m2_0 
+            on m2_0.id_mascota=m1_0.id_mascota 
+    left join
+        protectoras p1_0 
+            on p1_0.id_protectora=m2_0.id_protectora 
+    where
+        p1_0.id_protectora=? 
+        and not(m1_0.leido)
+Hibernate: 
+    select
+        m1_0.id_match,
+        m1_0.fecha_match,
+        m1_0.leido,
+        m1_0.id_mascota,
+        m1_0.id_usuario 
+    from
+        matches m1_0 
+    left join
+        mascotas m2_0 
+            on m2_0.id_mascota=m1_0.id_mascota 
+    left join
+        protectoras p1_0 
+            on p1_0.id_protectora=m2_0.id_protectora 
+    where
+        p1_0.id_protectora=? 
+    order by
+        m1_0.fecha_match desc
+Hibernate: 
+    select
+        m1_0.id_match,
+        m1_0.fecha_match,
+        m1_0.leido,
+        m1_0.id_mascota,
+        m1_0.id_usuario 
+    from
+        matches m1_0 
+    left join
+        mascotas m2_0 
+            on m2_0.id_mascota=m1_0.id_mascota 
+    left join
+        protectoras p1_0 
+            on p1_0.id_protectora=m2_0.id_protectora 
+    where
+        p1_0.id_protectora=? 
+    order by
+        m1_0.fecha_match desc
+Hibernate: 
+    select
+        pp1_0.id_perfil,
+        pp1_0.descripcion,
+        pp1_0.direccion,
+        pp1_0.foto,
+        pp1_0.id_protectora,
+        pp1_0.telefono,
+        pp1_0.web 
+    from
+        perfiles_protectoras pp1_0 
+    join
+        protectoras p1_0 
+            on p1_0.id_protectora=pp1_0.id_protectora 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0
+Hibernate: 
+    select
+        pp1_0.id_perfil,
+        pp1_0.descripcion,
+        pp1_0.direccion,
+        pp1_0.foto,
+        pp1_0.id_protectora,
+        pp1_0.telefono,
+        pp1_0.web 
+    from
+        perfiles_protectoras pp1_0 
+    join
+        protectoras p1_0 
+            on p1_0.id_protectora=pp1_0.id_protectora 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0
+Hibernate: 
+    select
+        m1_0.id_mascota,
+        m1_0.descripcion,
+        m1_0.edad,
+        m1_0.especie,
+        m1_0.foto,
+        m1_0.latitud,
+        m1_0.longitud,
+        m1_0.nombre,
+        m1_0.id_protectora,
+        m1_0.tamano 
+    from
+        mascotas m1_0
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0
+Hibernate: 
+    select
+        m1_0.id_mascota,
+        m1_0.descripcion,
+        m1_0.edad,
+        m1_0.especie,
+        m1_0.foto,
+        m1_0.latitud,
+        m1_0.longitud,
+        m1_0.nombre,
+        m1_0.id_protectora,
+        m1_0.tamano 
+    from
+        mascotas m1_0
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0
+Hibernate: 
+    select
+        pp1_0.id_perfil,
+        pp1_0.descripcion,
+        pp1_0.direccion,
+        pp1_0.foto,
+        pp1_0.id_protectora,
+        pp1_0.telefono,
+        pp1_0.web 
+    from
+        perfiles_protectoras pp1_0 
+    join
+        protectoras p1_0 
+            on p1_0.id_protectora=pp1_0.id_protectora 
+    where
+        p1_0.id_protectora=?
+Hibernate: 
+    select
+        p1_0.id_protectora,
+        p1_0.correo,
+        p1_0.nombre 
+    from
+        protectoras p1_0

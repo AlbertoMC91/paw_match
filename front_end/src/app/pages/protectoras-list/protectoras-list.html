@@ -1,0 +1,50 @@
+<div class="page">
+  <h1>Listado de Protectoras</h1>
+
+  <div class="grid">
+
+    @for (p of protectoras; track p.idProtectora) {
+
+      <div class="card">
+        <h3>{{ p.nombre }}</h3>
+        <p>{{ p.correo }}</p>
+
+        <div class="card__footer">
+          <button
+            class="btn btn--primary"
+            (click)="seleccionarProtectora(p.idProtectora)">
+            Ver mascotas
+          </button>
+        </div>
+      </div>
+
+    }
+
+  </div>
+
+  @if (protectoraSeleccionada !== null) {
+
+    <h2 class="sub">Mascotas disponibles</h2>
+
+    <div class="grid">
+
+      @for (m of mascotasFiltradas; track m.idMascota) {
+
+        <div class="card">
+          <img [src]="m.foto || 'https://placehold.co/400x300'" [alt]="m.nombre" style="width:100%;border-radius:8px 8px 0 0;">
+          <h3>{{ m.nombre }}</h3>
+          <p>{{ m.especie }} · {{ m.tamano }}</p>
+          <a class="btn btn--ghost" [routerLink]="['/mascotas', m.idMascota]">Ver más</a>
+        </div>
+
+      }
+
+      @if (!mascotasFiltradas.length) {
+        <p class="empty">Esta protectora no tiene mascotas publicadas.</p>
+      }
+
+    </div>
+
+  }
+
+</div>

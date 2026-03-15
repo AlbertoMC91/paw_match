@@ -1,0 +1,54 @@
+<header class="nav" [class.nav--open]="menuOpen">
+  <div class="nav__inner">
+    <a class="nav__brand" routerLink="/" (click)="closeMenu()">
+      <img class="nav__logo-img" src="logo.png" alt="PawMatch">
+    </a>
+
+    <button class="nav__toggle" type="button" (click)="toggleMenu()" aria-label="Menú">
+      <span class="material-symbols-outlined">{{ menuOpen ? 'close' : 'menu' }}</span>
+    </button>
+
+    <!-- ── Visitante sin sesión ── -->
+    @if (!isLoggedIn()) {
+      <nav class="nav__links">
+        <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Inicio</a>
+        <a routerLink="/mascotas" routerLinkActive="is-active" (click)="closeMenu()">Mascotas</a>
+        <a routerLink="/protectoras" routerLinkActive="is-active" (click)="closeMenu()">Protectoras</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--ghost" routerLink="/login" (click)="closeMenu()">Iniciar sesión</a>
+        <a class="btn btn--primary" routerLink="/registro" (click)="closeMenu()">Crear cuenta</a>
+      </div>
+    }
+
+    <!-- ── Adoptante (USER) ── -->
+    @if (isUser()) {
+      <nav class="nav__links">
+        <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Inicio</a>
+        <a routerLink="/mascotas" routerLinkActive="is-active" (click)="closeMenu()">Mascotas</a>
+        <a routerLink="/matches" routerLinkActive="is-active" (click)="closeMenu()">Matches</a>
+        <a routerLink="/me-gusta" routerLinkActive="is-active" (click)="closeMenu()">Me gusta</a>
+        <a routerLink="/chats" routerLinkActive="is-active" (click)="closeMenu()">Mensajes</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--ghost" [routerLink]="getPerfilLink()" (click)="closeMenu()">Mi perfil</a>
+        <button class="btn btn--primary" type="button" (click)="logout()">Cerrar sesión</button>
+      </div>
+    }
+
+    <!-- ── Protectora ── -->
+    @if (isProtectora()) {
+      <nav class="nav__links">
+        <a routerLink="/protectora" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Dashboard</a>
+        <a routerLink="/protectora/mascotas" routerLinkActive="is-active" (click)="closeMenu()">Mis mascotas</a>
+        <a routerLink="/protectora/solicitudes" routerLinkActive="is-active" (click)="closeMenu()">Matches</a>
+        <a routerLink="/protectora/mensajes" routerLinkActive="is-active" (click)="closeMenu()">Mensajes</a>
+      </nav>
+      <div class="nav__actions">
+        <a class="btn btn--ghost" routerLink="/protectora/perfil" (click)="closeMenu()">Mi perfil</a>
+        <button class="btn btn--primary" type="button" (click)="logout()">Cerrar sesión</button>
+      </div>
+    }
+
+  </div>
+</header>

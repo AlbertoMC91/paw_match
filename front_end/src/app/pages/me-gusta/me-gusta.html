@@ -1,0 +1,25 @@
+<div class="page-header">
+  <h1>Mis favoritos</h1>
+  <p>Mascotas que has guardado con ❤️</p>
+</div>
+
+<div *ngIf="cargando" class="empty">Cargando...</div>
+
+<div *ngIf="!cargando && !favoritos.length" class="empty">
+  <span class="empty__icon">❤️</span>
+  <p>Todavía no tienes mascotas favoritas.</p>
+  <a class="btn btn--primary" routerLink="/mascotas">Explorar mascotas</a>
+</div>
+
+<div *ngIf="!cargando && favoritos.length" class="grid">
+  <a class="pet-card" *ngFor="let f of favoritos" [routerLink]="['/mascotas', f.idMascota]">
+    <img class="pet-card__img"
+      [src]="f.fotoMascota || 'https://placehold.co/800x600'"
+      alt="Foto de {{ f.nombreMascota }}">
+    <div class="pet-card__body">
+      <h3>{{ f.nombreMascota }}</h3>
+      <p class="meta">Guardado el {{ f.fecha | date:'dd/MM/yyyy' }}</p>
+      <span class="link">Ver ficha →</span>
+    </div>
+  </a>
+</div>

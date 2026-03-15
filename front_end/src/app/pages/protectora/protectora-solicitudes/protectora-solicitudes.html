@@ -1,0 +1,36 @@
+<h1>Solicitudes recibidas</h1>
+<p class="sub">Gestiona las solicitudes de adopción.</p>
+
+<section class="list">
+
+  <article class="card" *ngFor="let s of solicitudes">
+
+    <div class="card__info">
+      <h3>{{ s.nombreUsuario }}</h3>
+      <p><strong>Mascota:</strong> {{ s.nombreMascota }}</p>
+      <p><strong>Fecha:</strong> {{ s.fechaMatch | date:'dd/MM/yyyy' }}</p>
+      <p><strong>Email:</strong> {{ s.correoUsuario }}</p>
+    </div>
+
+    <div class="card__right">
+
+      <span class="badge" [ngClass]="{ 'pendiente': !s.leido, 'aceptada': s.leido }">
+        {{ s.leido ? 'Visto' : 'Nuevo' }}
+      </span>
+
+      <div class="actions">
+        <button class="btn btn--ghost" type="button" (click)="marcarLeido(s.idMatch)" [disabled]="s.leido">
+          Marcar visto
+        </button>
+        <button class="btn btn--primary" type="button" (click)="contactar(s.idMatch)">
+          Contactar
+        </button>
+      </div>
+
+    </div>
+
+  </article>
+
+  <p *ngIf="!solicitudes.length" class="empty">No hay solicitudes recibidas aún.</p>
+
+</section>

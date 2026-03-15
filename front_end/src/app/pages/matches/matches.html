@@ -1,0 +1,28 @@
+<div class="page-header">
+  <h1>Mis matches</h1>
+  <p>Mascotas con las que has solicitado adopción.</p>
+</div>
+
+<div *ngIf="cargando" class="empty">Cargando...</div>
+
+<div *ngIf="!cargando && !matches.length" class="empty">
+  <span class="empty__icon">🤝</span>
+  <p>Todavía no tienes ningún match.</p>
+  <a class="btn btn--primary" routerLink="/mascotas">Explorar mascotas</a>
+</div>
+
+<div *ngIf="!cargando && matches.length" class="list">
+  <a class="match-card" *ngFor="let m of matches" [routerLink]="['/mascotas', m.idMascota]">
+    <img class="match-card__img"
+      [src]="m.fotoMascota || 'https://placehold.co/200x200'"
+      alt="Foto de {{ m.nombreMascota }}">
+    <div class="match-card__body">
+      <h3>{{ m.nombreMascota }}</h3>
+      <p class="meta">Match el {{ m.fechaMatch | date:'dd/MM/yyyy' }}</p>
+    </div>
+    @if (!m.leido) {
+      <span class="badge-new">Nuevo</span>
+    }
+    <span class="arrow">→</span>
+  </a>
+</div>

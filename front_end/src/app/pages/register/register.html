@@ -1,0 +1,51 @@
+<section class="auth">
+    <div class="auth_card">
+        <h1>Crear cuenta</h1>
+        <p class="auth_sub">
+            Regístrate para adoptar mascotas o gestionar tu protectora.
+        </p>
+
+        <form class="form">
+            <label class="field">
+                <span>Nombre completo</span>
+                <input type="text" name="nombre" [(ngModel)]="nombre" placeholder="Juan Ortega">
+            </label>
+
+            <label class="field">
+                <span>Correo</span>
+                <input type="email" name="correo" [(ngModel)]="correo" placeholder="usuario@pawmatch.com">
+            </label>
+
+            <label class="field">
+              <span>Contraseña</span>
+              <input type="password" name="contrasena" [(ngModel)]="contrasena" placeholder="••••••••">
+            </label>
+
+            <label class="field">
+              <span>Repetir contraseña</span>
+              <input type="password" name="confirmarContrasena" [(ngModel)]="confirmarContrasena" placeholder="••••••••">
+            </label>
+
+            <label class="field">
+                <span>Tipo de usuario</span>
+                   <select name="rol" [(ngModel)]="rol">
+                        <option value="USER">Adoptante</option>
+                        <option value="PROTECTORA">Protectora</option>
+                   </select>
+            </label>
+
+            <button class="btn btn--primary" type="button" (click)="register()">
+                Crear cuenta
+            </button>
+        </form>
+
+        <div class="auth_links">
+            <span>¿Ya tienes cuenta?</span>
+            <a routerLink="/login">Entrar</a>
+            <span class="sep">.</span>
+            <a routerLink="/">Volver al inicio</a>
+
+        </div>
+    </div>
+
+</section>

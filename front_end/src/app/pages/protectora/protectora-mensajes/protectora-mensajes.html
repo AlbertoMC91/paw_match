@@ -1,0 +1,54 @@
+<header class="head">
+  <div>
+    <h1>Mensajes</h1>
+    <p class="sub">Conversaciones con adoptantes.</p>
+  </div>
+</header>
+
+<section class="chat">
+  <aside class="left">
+    <div
+      class="thread"
+      *ngFor="let c of conversaciones"
+      [class.active]="c.idMatch === selectedId"
+      (click)="select(c.idMatch)"
+    >
+      <div class="thread__top">
+        <strong>{{ c.nombreUsuario }}</strong>
+        <span class="time">{{ c.ultimaFecha ? (c.ultimaFecha | date:'HH:mm') : '' }}</span>
+      </div>
+      <div class="thread__meta">Mascota: {{ c.nombreMascota }}</div>
+      <div class="thread__last">{{ c.ultimoTexto || 'Sin mensajes aún' }}</div>
+    </div>
+
+    <p *ngIf="!conversaciones.length" class="empty">No hay conversaciones.</p>
+  </aside>
+
+  <main class="right">
+    <div class="right__head">
+      <div class="title">
+        <h2>{{ convo?.nombreUsuario || 'Selecciona una conversación' }}</h2>
+        <p *ngIf="convo">Sobre: {{ convo.nombreMascota }}</p>
+      </div>
+    </div>
+
+    <div class="msgs">
+      <div class="msg" *ngFor="let m of mensajes" [class.me]="m.emisor === 'PROTECTORA'">
+        <div class="bubble">
+          {{ m.texto }}
+          <span class="t">{{ m.fecha | date:'HH:mm' }}</span>
+        </div>
+      </div>
+
+      <p *ngIf="!mensajes.length && selectedId" class="empty">Sin mensajes en esta conversación.</p>
+    </div>
+
+    <div class="composer" *ngIf="selectedId">
+      <input #msgInput type="text" placeholder="Escribe un mensaje..."
+             (keydown.enter)="enviar(msgInput)">
+      <button class="btn btn--primary" type="button" (click)="enviar(msgInput)">
+        Enviar
+      </button>
+    </div>
+  </main>
+</section>

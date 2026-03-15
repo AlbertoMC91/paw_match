@@ -1,0 +1,125 @@
+.page-header{
+  padding: 18px 0 14px;
+  border-bottom: 1px solid rgba(42,54,59,.12);
+  margin-bottom: 18px;
+}
+
+.page-header h1{
+  margin: 0 0 6px;
+  font-size: 28px;
+  color: var(--blue);
+}
+
+.page-header p{
+  margin: 0;
+  opacity: .85;
+}
+
+.list{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chat-card{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(42,54,59,.10);
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.chat-card:hover{
+  border-color: var(--green);
+  box-shadow: 0 8px 20px rgba(0,0,0,.10);
+}
+
+.chat-card__img{
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: rgba(255,255,255,.92);
+}
+
+.chat-card__body{ flex: 1; min-width: 0; }
+
+.chat-card__top{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.chat-card__top h3{
+  margin: 0;
+  color: var(--blue);
+  font-size: 16px;
+}
+
+.badge-unread{
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.last-msg{
+  margin: 0;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: .85;
+}
+
+.last-msg.muted{ opacity: .5; font-style: italic; }
+
+.meta{
+  margin: 2px 0 0;
+  font-size: 12px;
+  opacity: .6;
+}
+
+.arrow{
+  color: var(--blue);
+  opacity: .4;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.empty{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 0;
+  text-align: center;
+  opacity: .75;
+}
+
+.empty__icon{ font-size: 40px; }
+
+.btn{
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+.btn--primary{
+  background: var(--green);
+  color: #fff;
+}

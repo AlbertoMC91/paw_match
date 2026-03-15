@@ -1,0 +1,17 @@
+/* You can add global styles to this file, and also import other style files */
+:root{
+  --blue:  #2A363B;   /* dark navy      — texto, títulos, iconos         */
+  --green: #E84A5F;   /* deep pink      — botones primarios y CTAs       */
+  --sage:  #99B898;   /* sage green     — fondo de página                */
+  --coral: #FF847C;   /* coral          — acento secundario              */
+  --peach: #FECEA8;   /* peach          — highlights cálidos             */
+  --sand:  #99b898bf; /* sage green α75 — background del body            */
+  --grey:  #3d4a4e;   /* dark muted     — texto de cuerpo                */
+}
+
+body{
+  margin: 0;
+  background: var(--sand);
+  color: var(--grey);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}

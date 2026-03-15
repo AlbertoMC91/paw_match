@@ -1,0 +1,39 @@
+<section class="dash">
+  <h1>Panel de protectora</h1>
+  <p class="sub">Accesos rápidos para gestionar tu protectora.</p>
+
+  <div class="cards">
+    <a class="card" routerLink="/protectora/mascotas">
+      <div class="icon"><span class="material-symbols-outlined">pets</span></div>
+      <div>
+        <h3>Mascotas</h3>
+        <p>Ver, editar y publicar mascotas.</p>
+      </div>
+    </a>
+
+    <a class="card" routerLink="/protectora/solicitudes">
+      <div class="icon"><span class="material-symbols-outlined">inbox</span></div>
+      <div>
+        <h3>Solicitudes</h3>
+        <p>Revisar y gestionar solicitudes.</p>
+        <span *ngIf="noLeidos > 0" class="badge-new">{{ noLeidos }} nuevas</span>
+      </div>
+    </a>
+
+    <a class="card" routerLink="/protectora/mensajes">
+      <div class="icon"><span class="material-symbols-outlined">chat_bubble</span></div>
+      <div>
+        <h3>Mensajes</h3>
+        <p>Hablar con adoptantes.</p>
+      </div>
+    </a>
+
+    <a class="card" routerLink="/protectora/perfil">
+      <div class="icon"><span class="material-symbols-outlined">manage_accounts</span></div>
+      <div>
+        <h3>Mi perfil</h3>
+        <p>Editar datos de la protectora.</p>
+      </div>
+    </a>
+  </div>
+</section>

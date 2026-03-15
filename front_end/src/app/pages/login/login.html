@@ -1,0 +1,47 @@
+<section class="auth">
+  <div class="auth__card">
+    <h1>Iniciar sesión</h1>
+    <p class="auth__sub">
+      Accede a tu cuenta para guardar favoritos y contactar con protectoras.
+    </p>
+
+    <form class="form">
+
+      <label class="field">
+        <span>Correo</span>
+        <input
+          type="email"
+          placeholder="usuario@pawmatch.com"
+          [(ngModel)]="correo"
+          name="correo"
+        />
+      </label>
+
+      <label class="field">
+        <span>Contraseña</span>
+        <input
+          type="password"
+          placeholder="••••••••"
+          [(ngModel)]="contrasena"
+          name="contrasena"
+        />
+      </label>
+
+      <button
+        class="btn btn--primary"
+        type="button"
+        (click)="login()"
+      >
+        Entrar
+      </button>
+
+    </form>
+
+    <div class="auth__links">
+      <span>¿No tienes cuenta?</span>
+      <a routerLink="/registro">Regístrate</a>
+      <span class="dot">•</span>
+      <a routerLink="/">Volver al inicio</a>
+    </div>
+  </div>
+</section>

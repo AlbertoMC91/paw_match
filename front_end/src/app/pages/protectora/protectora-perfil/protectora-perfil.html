@@ -1,0 +1,42 @@
+<section class="profile">
+  <header class="head">
+    <h1>Mi perfil de protectora</h1>
+    <p class="sub">Información pública de tu protectora</p>
+  </header>
+
+  <form class="form" (ngSubmit)="guardar()">
+    <div class="grid">
+      <label class="field">
+        <span>Teléfono</span>
+        <input type="text" [(ngModel)]="perfil.telefono" name="telefono" placeholder="+34 600 000 000">
+      </label>
+
+      <label class="field">
+        <span>Web</span>
+        <input type="text" [(ngModel)]="perfil.web" name="web" placeholder="https://...">
+      </label>
+
+      <label class="field">
+        <span>Dirección</span>
+        <input type="text" [(ngModel)]="perfil.direccion" name="direccion" placeholder="Calle, ciudad...">
+      </label>
+
+      <label class="field">
+        <span>Foto (URL)</span>
+        <input type="text" [(ngModel)]="perfil.foto" name="foto" placeholder="https://...">
+      </label>
+    </div>
+
+    <label class="field">
+      <span>Descripción</span>
+      <textarea [(ngModel)]="perfil.descripcion" name="descripcion" rows="5" placeholder="Describe tu protectora..."></textarea>
+    </label>
+
+    <p *ngIf="error" class="error">{{ error }}</p>
+    <p *ngIf="guardadoOk" class="success">✅ Perfil guardado correctamente.</p>
+
+    <div class="actions">
+      <button class="btn btn--primary" type="submit">Guardar</button>
+    </div>
+  </form>
+</section>

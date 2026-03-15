@@ -1,0 +1,32 @@
+<div class="page-header">
+  <h1>Mensajes</h1>
+  <p>Conversaciones con las protectoras.</p>
+</div>
+
+<div *ngIf="cargando" class="empty">Cargando...</div>
+
+<div *ngIf="!cargando && !conversaciones.length" class="empty">
+  <span class="empty__icon">💬</span>
+  <p>No tienes conversaciones activas.</p>
+  <a class="btn btn--primary" routerLink="/mascotas">Explorar mascotas</a>
+</div>
+
+<div *ngIf="!cargando && conversaciones.length" class="list">
+  <a class="chat-card" *ngFor="let c of conversaciones" [routerLink]="['/chats', c.idMatch]">
+    <img class="chat-card__img"
+      [src]="c.fotoMascota || 'https://placehold.co/200x200'"
+      alt="Foto de {{ c.nombreMascota }}">
+    <div class="chat-card__body">
+      <div class="chat-card__top">
+        <h3>{{ c.nombreMascota }}</h3>
+        @if (c.noLeidos > 0) {
+          <span class="badge-unread">{{ c.noLeidos }}</span>
+        }
+      </div>
+      <p class="last-msg" *ngIf="c.ultimoTexto">{{ c.ultimoTexto }}</p>
+      <p class="last-msg muted" *ngIf="!c.ultimoTexto">Sin mensajes aún</p>
+      <p class="meta" *ngIf="c.ultimaFecha">{{ c.ultimaFecha | date:'dd/MM/yyyy HH:mm' }}</p>
+    </div>
+    <span class="arrow">→</span>
+  </a>
+</div>

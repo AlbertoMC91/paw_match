@@ -1,0 +1,57 @@
+<header class="head">
+  <div>
+    <h1>Nueva mascota</h1>
+    <p>Publica una mascota para adopción.</p>
+  </div>
+  <a class="btn btn--ghost" routerLink="/protectora/mascotas">← Volver</a>
+</header>
+
+<form class="form" (ngSubmit)="guardar()">
+    <div class="grid">
+        <label class="field">
+            <span>Nombre *</span>
+            <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Nombre de la mascota" required>
+        </label>
+
+        <label class="field">
+            <span>Especie *</span>
+            <select [(ngModel)]="especie" name="especie">
+                <option value="Perro">Perro</option>
+                <option value="Gato">Gato</option>
+                <option value="Otro">Otro</option>
+            </select>
+        </label>
+
+        <label class="field">
+            <span>Edad (años)</span>
+            <input type="number" [(ngModel)]="edad" name="edad" placeholder="Edad aproximada" min="0">
+        </label>
+
+        <label class="field">
+            <span>Tamaño *</span>
+            <select [(ngModel)]="tamano" name="tamano">
+                <option value="PEQUENO">Pequeño</option>
+                <option value="MEDIANO">Mediano</option>
+                <option value="GRANDE">Grande</option>
+            </select>
+        </label>
+    </div>
+
+    <label class="field">
+        <span>Descripción</span>
+        <textarea [(ngModel)]="descripcion" name="descripcion" rows="4" placeholder="Descripción de la mascota"></textarea>
+    </label>
+
+    <label class="field">
+        <span>Foto (URL)</span>
+        <input type="text" [(ngModel)]="foto" name="foto" placeholder="https://...">
+    </label>
+
+    <p *ngIf="error" class="error">{{ error }}</p>
+
+    <div class="actions">
+        <button class="btn btn--primary" type="submit">
+            Guardar mascota
+        </button>
+    </div>
+</form>

@@ -1,0 +1,38 @@
+<a class="back" routerLink="/chats">
+  <span class="material-symbols-outlined">arrow_back</span>
+  Volver a mensajes
+</a>
+
+<div *ngIf="cargando" class="loading">Cargando conversación...</div>
+
+<div *ngIf="!cargando" class="chat-box">
+  <div class="mensajes" #mensajesRef>
+    <p *ngIf="!mensajes.length" class="empty">
+      No hay mensajes aún. Sé el primero en escribir.
+    </p>
+
+    <div
+      *ngFor="let m of mensajes"
+      class="burbuja"
+      [class.burbuja--yo]="m.emisor === 'USER'"
+      [class.burbuja--ellos]="m.emisor === 'PROTECTORA'"
+    >
+      <p class="burbuja__texto">{{ m.texto }}</p>
+      <span class="burbuja__hora">{{ m.fecha | date:'HH:mm' }}</span>
+    </div>
+  </div>
+
+  <div class="compose">
+    <input
+      class="compose__input"
+      type="text"
+      placeholder="Escribe un mensaje..."
+      [(ngModel)]="texto"
+      (keyup.enter)="enviar()"
+      [disabled]="enviando"
+    />
+    <button class="compose__btn" (click)="enviar()" [disabled]="!texto.trim() || enviando">
+      <span class="material-symbols-outlined">send</span>
+    </button>
+  </div>
+</div>
